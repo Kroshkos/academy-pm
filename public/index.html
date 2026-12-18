@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Академия · Проекты</title>
+<style>
+:root{--bg:#f1f5f9;--sf:#fff;--bd:#e2e8f0;--tx:#0f172a;--mt:#64748b;--pr:#4f46e5;--prh:#4338ca;--prs:#eef2ff;--ok:#16a34a;--oks:#dcfce7;--wn:#d97706;--wns:#fef3c7;--dn:#dc2626;--dns:#fee2e2;--rd:10px;--sh:0 1px 3px rgba(15,23,42,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5}
+button,input,textarea,select{font-family:inherit;font-size:14px}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rd);padding:32px;max-width:380px;width:100%;box-shadow:var(--sh)}
+.login-card h1{margin:0 0 4px;font-size:22px}
+.login-card p{margin:0 0 24px;color:var(--mt)}
+.login-hint{background:var(--prs);color:var(--pr);padding:10px 12px;border-radius:8px;font-size:13px;margin-top:16px}
+.topbar{height:56px;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--pr),#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.user-chip{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;background:var(--bg);border-radius:999px;font-size:13px}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.role-tag{font-size:11px;background:var(--prs);color:var(--pr);padding:2px 8px;border-radius:999px;font-weight:600}
+.bell-btn{position:relative;background:none;border:none;cursor:pointer;font-size:18px;padding:6px 8px;border-radius:8px}
+.bell-btn:hover{background:var(--bg)}
+.bell-badge{position:absolute;top:2px;right:2px;background:var(--dn);color:#fff;font-size:10px;font-weight:600;min-width:16px;height:16px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.notif-overlay{position:fixed;inset:0;z-index:80}
+.notif-panel{position:absolute;top:56px;right:20px;width:380px;max-width:calc(100vw - 40px);max-height:70vh;background:var(--sf);border:1px solid var(--bd);border-radius:var(--rd);box-shadow:0 20px 50px rgba(15,23,42,.25);display:flex;flex-direction:column;overflow:hidden}
+.notif-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--bd)}
+.notif-head h3{margin:0;font-size:15px}
+.notif-list{overflow-y:auto;flex:1}
+.notif-item{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bd);cursor:pointer}
+.notif-item:hover{background:var(--bg)}
+.notif-item.unread{background:var(--prs)}
+.notif-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0;background:var(--pr)}
+.notif-dot.notif-action{background:var(--wn)}
+.notif-dot.notif-success{background:var(--ok)}
+.notif-dot.notif-warning{background:var(--wn)}
+.notif-dot.notif-danger{background:var(--dn)}
+.notif-body{flex:1;min-width:0}
+.notif-text{font-size:13px;margin-bottom:2px}
+.notif-date{font-size:11px;color:var(--mt)}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:230px;background:var(--sf);border-right:1px solid var(--bd);padding:16px 12px;flex-shrink:0}
+.sidebar h4{margin:0 0 8px 8px;font-size:11px;text-transform:uppercase;color:var(--mt);letter-spacing:.05em}
+.nav-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:8px;cursor:pointer;text-decoration:none;color:var(--tx);font-size:14px;margin-bottom:2px}
+.nav-item:hover{background:var(--bg)}
+.nav-item.active{background:var(--prs);color:var(--pr);font-weight:600}
+.nav-count{background:var(--bg);color:var(--mt);font-size:11px;padding:1px 7px;border-radius:999px}
+.nav-item.active .nav-count{background:#fff;color:var(--pr)}
+.main{flex:1;padding:24px;min-width:0}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--bd);border-radius:8px;background:#fff;cursor:pointer;font-size:14px;font-weight:500;color:var(--tx);transition:background .15s}
+.btn:hover{background:var(--bg)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--pr);color:#fff;border-color:var(--pr)}
+.btn-primary:hover{background:var(--prh)}
+.btn-success{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn-warning{background:var(--wn);color:#fff;border-color:var(--wn)}
+.btn-danger{background:var(--dn);color:#fff;border-color:var(--dn)}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--mt)}
+.btn-ghost:hover{background:var(--bg);color:var(--tx)}
+.btn-sm{padding:5px 10px;font-size:13px}
+.btn-icon{background:none;border:none;cursor:pointer;color:var(--mt);font-size:16px;padding:4px 6px;border-radius:6px}
+.btn-icon:hover{background:var(--dns);color:var(--dn)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rd);box-shadow:var(--sh);padding:20px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:16px}
+.card-sub{color:var(--mt);font-size:13px;margin-top:-8px;margin-bottom:12px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.badge-draft{background:var(--bg);color:var(--mt)}
+.badge-submitted{background:var(--wns);color:var(--wn)}
+.badge-returned{background:var(--dns);color:var(--dn)}
+.badge-approved{background:var(--oks);color:var(--ok)}
+.badge-rejected{background:var(--dns);color:var(--dn)}
+.badge-editing{background:var(--prs);color:var(--pr)}
+.page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.page-head h2{margin:0;font-size:20px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rd);padding:14px 16px;box-shadow:var(--sh)}
+.stat-value{font-size:24px;font-weight:700;line-height:1.2}
+.stat-label{font-size:12px;color:var(--mt);margin-top:2px}
+.stat-draft .stat-value{color:var(--mt)}
+.stat-submitted .stat-value{color:var(--wn)}
+.stat-returned .stat-value{color:var(--dn)}
+.stat-editing .stat-value{color:var(--pr)}
+.stat-approved .stat-value{color:var(--ok)}
+.search-row{margin-bottom:16px}
+.project-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--bd);border-radius:var(--rd);background:var(--sf);margin-bottom:10px;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.project-row:hover{border-color:#c7d2fe;box-shadow:0 4px 12px rgba(79,70,229,.08)}
+.project-row .title{font-weight:600;margin-bottom:3px}
+.project-row .meta{color:var(--mt);font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
+.project-row .right{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.upcoming-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--bd);cursor:pointer}
+.upcoming-item:last-child{border-bottom:none}
+.upcoming-item:hover{background:var(--bg)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:10px 14px;border:none;background:none;cursor:pointer;font-size:14px;color:var(--mt);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}
+.tab:hover{color:var(--tx)}
+.tab.active{color:var(--pr);border-bottom-color:var(--pr);font-weight:600}
+.timeline-wrap{padding:40px 40px 20px;overflow-x:auto;position:relative}
+.timeline-axis{position:relative;height:4px;background:var(--bd);border-radius:2px;min-width:100%;margin:10px 0}
+.timeline-today{position:absolute;top:-22px;transform:translateX(-50%);font-size:11px;color:var(--pr);font-weight:600;white-space:nowrap}
+.timeline-today::after{content:'';position:absolute;left:50%;top:18px;width:2px;height:36px;background:var(--pr);transform:translateX(-50%);border-radius:1px}
+.timeline-dot{position:absolute;top:-8px;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(15,23,42,.2);transform:translateX(-50%);cursor:pointer;transition:transform .15s}
+.timeline-dot:hover{transform:translateX(-50%) scale(1.3)}
+.timeline-dot-pending{background:var(--wn)}
+.timeline-dot-done{background:var(--ok)}
+.timeline-dot-overdue{background:var(--dn)}
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-size:13px;color:var(--mt);margin-bottom:4px;font-weight:500}
+.input{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx);outline:none;transition:border-color .15s,box-shadow .15s}
+.input:focus{border-color:var(--pr);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+textarea.input{resize:vertical;min-height:60px}
+.form-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.table{width:100%;border-collapse:collapse}
+.table th{text-align:left;font-size:12px;color:var(--mt);font-weight:600;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--bd)}
+.table td{padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+.table td input{width:100%;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;font-size:13px}
+.table tr:last-child td{border-bottom:none}
+.table .num{text-align:right;font-variant-numeric:tabular-nums}
+.table-compact td input,.table-compact th{padding:4px 6px;font-size:12px}
+.comment{display:flex;gap:10px;padding:12px;background:var(--bg);border-radius:8px;margin-bottom:8px}
+.comment-body{flex:1}
+.comment-head{display:flex;align-items:center;gap:8px;margin-bottom:2px;flex-wrap:wrap}
+.comment-author{font-weight:600;font-size:13px}
+.comment-date{color:var(--mt);font-size:12px}
+.comment-text{font-size:14px;white-space:pre-wrap}
+.file-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;margin-bottom:8px;gap:12px}
+.file-info{display:flex;align-items:center;gap:10px;min-width:0}
+.file-icon{width:34px;height:34px;border-radius:8px;background:var(--prs);color:var(--pr);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.file-name{font-weight:500;word-break:break-all}
+.file-meta{color:var(--mt);font-size:12px}
+.file-name a{color:var(--tx);text-decoration:none}
+.file-name a:hover{color:var(--pr);text-decoration:underline}
+.history-item{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--bd)}
+.history-item:last-child{border-bottom:none}
+.history-dot{width:8px;height:8px;border-radius:50%;background:var(--pr);margin-top:7px;flex-shrink:0}
+.history-date{color:var(--mt);font-size:12px}
+.history-actor{font-weight:600}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal{background:var(--sf);border-radius:var(--rd);width:100%;max-width:480px;box-shadow:0 20px 50px rgba(15,23,42,.3);padding:20px}
+.modal h3{margin:0 0 12px;font-size:16px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s,transform .2s;z-index:200;box-shadow:0 10px 30px rgba(15,23,42,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;padding:40px 20px;color:var(--mt)}
+.empty-icon{font-size:36px;margin-bottom:8px;opacity:.5}
+.alert{padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px}
+.alert-info{background:var(--prs);color:var(--pr)}
+.row{display:flex;gap:12px}
+.row>*{flex:1}
+.muted{color:var(--mt)}
+.small{font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.divider{height:1px;background:var(--bd);margin:16px 0}
+.readonly-grid{display:grid;grid-template-columns:280px 1fr;gap:8px 16px;font-size:14px}
+.readonly-grid .lbl{color:var(--mt);font-size:13px}
+.readonly-grid .val{white-space:pre-wrap}
+@media(max-width:720px){.readonly-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ============ API ============
+async function api(method, url, body) {
+  const opts = { method, credentials: 'include', headers: {} };
+  if (body instanceof FormData) opts.body = body;
+  else if (body !== undefined) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  }
+  const r = await fetch(url, opts);
+  if (r.status === 401 && !url.startsWith('/api/auth/')) {
+    state.user = null; state.projects = []; state.current = null;
+    state.modal = null; state.notificationsOpen = false;
+    state.view = 'login'; render();
+    throw new Error('Сессия истекла. Войдите снова.');
+  }
+  if (!r.ok) {
+    const e = await r.json().catch(() => ({ error: 'Ошибка ' + r.status }));
+    throw new Error(e.error || 'Ошибка');
+  }
+  return r.json();
+}
+
+// ============ STATE ============
+let state = {
+  user: null, projects: [], current: null, view: 'loading',
+  filter: 'all', tab: 'application', modal: null,
+  notifications: [], unread: 0, notificationsOpen: false,
+  searchQuery: '', stats: null, upcomingMilestones: [],
+};
+
+// ============ HELPERS ============
+const esc = s => (s == null ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+const fmtDate = iso => !iso ? '—' : new Date(iso).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const fmtDT = iso => !iso ? '—' : fmtDate(iso) + ' ' + new Date(iso).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+const fmtMoney = n => (Number(n) || 0).toLocaleString('ru-RU') + ' ₽';
+const fmtSize = b => b < 1024 ? b + ' Б' : b < 1048576 ? (b/1024).toFixed(1) + ' КБ' : (b/1048576).toFixed(1) + ' МБ';
+const initials = name => name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+const parseDateOnly = str => {
+  if (!str) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+  if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return new Date(str);
+};
+const fmtDateOnly = str => {
+  if (!str) return '—';
+  const d = parseDateOnly(str);
+  return isNaN(d.getTime()) ? '—' : d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+};
+
+const STAGE_LABELS = { application:'Заявка', passport:'Паспорт', estimate:'Смета', intermediate:'Промежуточный отчёт', final:'Итоговый отчёт' };
+const ROLE_LABELS = { leader:'Руководитель проекта', admin:'Администратор' };
+
+function statusKey(p) {
+  if (p.applicationStatus === 'rejected') return 'rejected';
+  if (p.finalStatus === 'approved') return 'approved';
+  if (p.finalStatus === 'submitted') return 'submitted';
+  if (p.finalStatus === 'returned') return 'returned';
+  if (p.finalStatus === 'editing') return 'editing';
+  if (p.intermediateStatus === 'submitted') return 'submitted';
+  if (p.intermediateStatus === 'returned') return 'returned';
+  if (p.intermediateStatus === 'approved') return 'approved';
+  if (p.intermediateStatus === 'editing') return 'editing';
+  if (p.passportStatus === 'submitted') return 'submitted';
+  if (p.passportStatus === 'returned') return 'returned';
+  if (p.passportStatus === 'approved') return 'approved';
+  if (p.passportStatus === 'editing') return 'editing';
+  if (p.applicationStatus === 'submitted') return 'submitted';
+  if (p.applicationStatus === 'returned') return 'returned';
+  if (p.applicationStatus === 'approved') return 'approved';
+  return 'draft';
+}
+function statusLabel(p) {
+  if (p.applicationStatus === 'rejected') return 'Отклонено';
+  if (p.finalStatus === 'approved') return 'Завершено';
+  if (p.finalStatus === 'submitted') return 'Итоговый отчёт на проверке';
+  if (p.finalStatus === 'returned') return 'Итоговый отчёт на доработке';
+  if (p.intermediateStatus === 'submitted') return 'Промежуточный отчёт на проверке';
+  if (p.intermediateStatus === 'returned') return 'Промежуточный отчёт на доработке';
+  if (p.passportStatus === 'submitted') return 'Паспорт и смета на проверке';
+  if (p.passportStatus === 'returned') return 'Паспорт и смета на доработке';
+  if (p.applicationStatus === 'submitted') return 'Заявка на проверке';
+  if (p.applicationStatus === 'returned') return 'Заявка на доработке';
+  return 'В работе';
+}
+function stageStatusOf(p, stage) {
+  const map = { application: p.applicationStatus, passport: p.passportStatus, estimate: p.passportStatus,
+                intermediate: p.intermediateStatus, final: p.finalStatus };
+  return map[stage];
+}
+function canEdit(p, stage) {
+  if (!state.user || state.user.role !== 'leader') return false;
+  return ['draft','editing','returned','not_started'].includes(stageStatusOf(p, stage));
+}
+function canReview(p, stage) {
+  return state.user?.role === 'admin' && stageStatusOf(p, stage) === 'submitted';
+}
+function stageAvailable(p, stage) {
+  if (stage === 'application') return true;
+  if (stage === 'passport' || stage === 'estimate') return p.applicationStatus === 'approved';
+  if (stage === 'intermediate') return p.passportStatus === 'approved';
+  if (stage === 'final') return p.intermediateStatus === 'approved';
+  return false;
+}
+function needsAction(p) {
+  if (state.user?.role === 'admin') {
+    return ['application','passport','intermediate','final'].some(s => canReview(p, s));
+  }
+  return ['application','passport','intermediate','final'].some(s => {
+    const st = stageStatusOf(p, s);
+    return ['editing','returned'].includes(st);
+  });
+}
+function defaultTab(p) {
+  if (p.applicationStatus !== 'approved' && p.applicationStatus !== 'rejected') return 'application';
+  if (p.passportStatus !== 'approved') return 'passport';
+  if (p.intermediateStatus !== 'approved') return 'intermediate';
+  if (p.finalStatus !== 'approved') return 'final';
+  return 'history';
+}
+
+function toast(msg, isError) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.background = isError ? '#dc2626' : '#0f172a';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 300); }, 2800);
+}
+
+// ============ РЕНДЕР ============
+function render() { document.getElementById('app').innerHTML = renderRoot(); }
+function renderRoot() {
+  if (state.view === 'loading') return `<div class="empty"><div class="empty-icon">⏳</div>Загрузка...</div>`;
+  if (state.view === 'login') return renderLogin();
+  return renderTopbar() + `<div class="layout">${renderSidebar()}<main class="main">${renderMain()}</main></div>` + (state.modal ? renderModal() : '');
+}
+function renderLogin() {
+  return `
+    <div class="login-wrap"><div class="login-card">
+      <h1>Академия · Проекты</h1>
+      <p>Вход в систему управления проектной деятельностью</p>
+      <form id="login-form">
+        <label class="field"><span>Логин</span><input class="input" name="username" required autofocus></label>
+        <label class="field"><span>Пароль</span><input class="input" name="password" type="password" required></label>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Войти</button>
+      </form>
+      <div class="login-hint"><strong>Демо-доступ:</strong><br>Руководитель: <code>leader / leader123</code><br>Администратор: <code>admin / admin123</code></div>
+    </div></div>`;
+}
+function renderTopbar() {
+  const badge = state.unread > 0 ? `<span class="bell-badge">${state.unread > 99 ? '99+' : state.unread}</span>` : '';
+  return `
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">А</div><span>Академия · Проекты</span></div>
+      <div class="topbar-right">
+        <button class="bell-btn" id="bell-btn" title="Уведомления">🔔${badge}</button>
+        <span class="role-tag">${ROLE_LABELS[state.user.role]}</span>
+        <div class="user-chip"><div class="avatar">${esc(initials(state.user.name))}</div><span>${esc(state.user.name)}</span></div>
+        <button class="btn btn-ghost btn-sm" id="logout-btn">Выйти</button>
+      </div>
+    </header>
+    ${state.notificationsOpen ? renderNotificationsPanel() : ''}`;
+}
+function renderNotificationsPanel() {
+  return `
+    <div class="notif-overlay" data-action="notif-overlay">
+      <div class="notif-panel">
+        <div class="notif-head"><h3>Уведомления</h3>
+          ${state.unread > 0 ? `<button class="btn btn-ghost btn-sm" data-action="notif-read-all">Прочитать все</button>` : ''}
+        </div>
+        <div class="notif-list">
+          ${state.notifications.length === 0 ? `<div class="empty"><div class="empty-icon">🔔</div>Нет уведомлений</div>` :
+            state.notifications.map(n => `
+              <div class="notif-item ${n.read ? '' : 'unread'}" data-action="notif-open" data-id="${n.id}" data-project="${n.projectId || ''}">
+                <div class="notif-dot notif-${n.type}"></div>
+                <div class="notif-body"><div class="notif-text">${esc(n.text)}</div><div class="notif-date">${fmtDT(n.date)}</div></div>
+              </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+function renderSidebar() {
+  const total = state.projects.length;
+  const action = state.projects.filter(needsAction).length;
+  const archive = state.projects.filter(p => p.finalStatus === 'approved' || p.applicationStatus === 'rejected').length;
+  const item = (k, l, n) => `<a class="nav-item ${state.filter === k && state.view === 'dashboard' ? 'active' : ''}" data-action="filter" data-filter="${k}"><span>${l}</span><span class="nav-count">${n}</span></a>`;
+  return `
+    <aside class="sidebar">
+      <h4>Проекты</h4>
+      ${item('all', 'Все проекты', total)}
+      ${item('action', 'Требуют действия', action)}
+      ${item('archive', 'Архив', archive)}
+      <div class="divider"></div>
+      <h4>Действия</h4>
+      ${state.user.role === 'leader' ? `<a class="nav-item" data-action="new">+ Новый проект</a>` : ''}
+      <a class="nav-item" data-action="dashboard">Дашборд</a>
+    </aside>`;
+}
+function renderMain() {
+  if (state.view === 'new') return renderNew();
+  if (state.view === 'project' && state.current) return renderProject();
+  return renderDashboard();
+}
+function renderStats() {
+  if (!state.stats) return '';
+  const s = state.stats;
+  const card = (label, value, cls) => `<div class="stat-card ${cls || ''}"><div class="stat-value">${value}</div><div class="stat-label">${label}</div></div>`;
+  return `<div class="stats-row">
+    ${card('Всего', s.total)}${card('Черновики', s.draft, 'stat-draft')}
+    ${card('На проверке', s.on_review, 'stat-submitted')}${card('На доработке', s.returned, 'stat-returned')}
+    ${card('В работе', s.in_progress, 'stat-editing')}${card('Завершено', s.completed, 'stat-approved')}
+  </div>`;
+}
+function renderUpcomingMilestones() {
+  const ms = state.upcomingMilestones || [];
+  if (ms.length === 0) return '';
+  return `<div class="card"><h3>📅 Ближайшие вехи (30 дней)</h3>
+    ${ms.map(m => `<div class="upcoming-item" data-action="open" data-id="${m.projectId}">
+      <div><div style="font-weight:500">${esc(m.title)}</div><div class="muted small">${esc(m.projectTitle)}</div></div>
+      <span class="badge badge-submitted">${fmtDateOnly(m.date)}</span>
+    </div>`).join('')}</div>`;
+}
+function renderDashboard() {
+  let list = state.projects.slice();
+  if (state.filter === 'action') list = list.filter(needsAction);
+  if (state.filter === 'archive') list = list.filter(p => p.finalStatus === 'approved' || p.applicationStatus === 'rejected');
+  const titles = { all: 'Все проекты', action: 'Требуют действия', archive: 'Архив' };
+  return `
+    <div class="page-head">
+      <h2>${titles[state.filter] || 'Проекты'}</h2>
+      ${state.user.role === 'leader' ? `<button class="btn btn-primary" data-action="new">+ Новый проект</button>` : ''}
+    </div>
+    ${renderStats()}
+    ${renderUpcomingMilestones()}
+    <div class="search-row"><input class="input" id="search-input" placeholder="🔍 Поиск по названию или описанию..." value="${esc(state.searchQuery)}"></div>
+    ${list.length === 0 ? `<div class="card"><div class="empty"><div class="empty-icon">📋</div>Нет проектов</div></div>` :
+      list.map(p => `
+        <div class="project-row" data-action="open" data-id="${p.id}">
+          <div style="min-width:0">
+            <div class="title">${esc(p.title)}</div>
+            <div class="meta">
+              <span>👤 ${esc(p.leader)}</span><span>📅 ${fmtDate(p.createdAt)}</span>
+              ${p.application?.budgetTotal ? `<span>💰 ${fmtMoney(p.application.budgetTotal)}</span>` : ''}
+            </div>
+          </div>
+          <div class="right">
+            ${needsAction(p) ? `<span class="badge badge-editing">Требует действия</span>` : ''}
+            <span class="badge badge-${statusKey(p)}">${statusLabel(p)}</span>
+          </div>
+        </div>`).join('')}`;
+}
+function renderNew() {
+  return `
+    <div class="page-head"><h2>Новый проект</h2><button class="btn btn-ghost" data-action="dashboard">← Назад</button></div>
+    <div class="card" style="max-width:720px">
+      <h3>Основные сведения</h3>
+      <div class="card-sub">После создания проект получит статус «Черновик».</div>
+      <form id="new-form">
+        <label class="field"><span>Название проекта *</span><input class="input" name="title" required></label>
+        <label class="field"><span>Краткое описание</span><textarea class="input" name="description" rows="3"></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Создать</button>
+          <button type="button" class="btn btn-ghost" data-action="dashboard">Отмена</button>
+        </div>
+      </form>
+    </div>`;
+}
+function renderProject() {
+  const p = state.current;
+  const tabs = ['application','passport','estimate','intermediate','final','milestones','files','history'];
+  const labels = { ...STAGE_LABELS, milestones:'Календарь вех', files:'Файлы', history:'История' };
+  const icons = { application:'📝', passport:'📋', estimate:'💰', intermediate:'📊', final:'🏁', milestones:'📅', files:'📎', history:'🕓' };
+  return `
+    <div class="page-head">
+      <div style="min-width:0">
+        <button class="btn btn-ghost btn-sm" data-action="dashboard" style="margin-bottom:6px">← К списку</button>
+        <h2 style="margin:0">${esc(p.title)}</h2>
+        <div class="muted small">Руководитель: ${esc(p.leader)} · Создан: ${fmtDate(p.createdAt)}</div>
+      </div>
+      <span class="badge badge-${statusKey(p)}" style="font-size:13px;padding:4px 12px">${statusLabel(p)}</span>
+    </div>
+    <div class="tabs">
+      ${tabs.map(t => {
+        const avail = t === 'files' || t === 'history' || t === 'milestones' || stageAvailable(p, t);
+        const st = (t === 'files' || t === 'history' || t === 'milestones') ? null : stageStatusOf(p, t);
+        return `<button class="tab ${state.tab === t ? 'active' : ''}" data-action="tab" data-tab="${t}">
+          ${icons[t]} ${labels[t]} ${!avail ? '🔒' : ''}
+          ${st && st !== 'not_started' ? ` ${statusBadgeSmall(st)}` : ''}
+        </button>`;
+      }).join('')}
+    </div>
+    ${renderTab(p)}`;
+}
+function statusBadgeSmall(k) {
+  const m = { draft:['Черновик','draft'], submitted:['На проверке','submitted'], returned:['На доработке','returned'],
+              approved:['Утверждено','approved'], rejected:['Отклонено','rejected'], editing:['Заполняется','editing'] };
+  const [l, c] = m[k] || [k, 'draft'];
+  return `<span class="badge badge-${c}" style="font-size:10px;padding:1px 6px">${l}</span>`;
+}
+function renderTab(p) {
+  switch (state.tab) {
+    case 'application': return renderApplication(p);
+    case 'passport': return renderPassport(p);
+    case 'estimate': return renderEstimate(p);
+    case 'intermediate': return renderIntermediate(p);
+    case 'final': return renderFinal(p);
+    case 'milestones': return renderMilestones(p);
+    case 'files': return renderFiles(p);
+    case 'history': return renderHistory(p);
+    default: return '';
+  }
+}
+
+// ============ ЗАЯВКА (по образцу) ============
+function participantRow(x, i) {
+  return `<tr>
+    <td>${i + 1}</td>
+    <td><input name="part_position_${i}" value="${esc(x.position || '')}" placeholder="должность"></td>
+    <td><input name="part_rank_${i}" value="${esc(x.rank || '')}" placeholder="звание"></td>
+    <td><input name="part_fio_${i}" value="${esc(x.fio || '')}" placeholder="Фамилия И.О."></td>
+    <td><button type="button" class="btn-icon" data-action="part-rm">×</button></td>
+  </tr>`;
+}
+
+function renderApplication(p) {
+  const a = p.application || {};
+  const editable = canEdit(p, 'application');
+  const reviewable = canReview(p, 'application');
+  const rejected = p.applicationStatus === 'rejected';
+  const comments = p.comments.filter(c => c.stage === 'application');
+  const canSubmit = ['draft','editing','returned'].includes(p.applicationStatus);
+  const participants = a.participants || [];
+
+  return `
+    <div class="card">
+      <h3>Заявка на открытие проекта</h3>
+      ${rejected ? `<div class="alert alert-info">Заявка отклонена. См. комментарии ниже.</div>` : ''}
+      ${editable ? `
+        <form id="app-form">
+          <h4 style="margin:0 0 8px">1. Инициатор проекта</h4>
+          <label class="field"><span>Должность</span>
+            <input class="input" name="initiatorPosition" value="${esc(a.initiatorPosition || '')}" placeholder="Начальник НИО (медико-биологических исследований) НИЦ">
+          </label>
+          <label class="field"><span>Воинское звание, ФИО</span>
+            <input class="input" name="initiatorRankFio" value="${esc(a.initiatorRankFio || '')}" placeholder="полковник медицинской службы ГЛУШАКОВ Руслан Иванович">
+          </label>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">2. Краткое описание проекта</h4>
+          <label class="field"><span>В рамках стратегического проекта</span>
+            <input class="input" name="strategicProject" value="${esc(a.strategicProject || '')}" placeholder="Трансляционные исследования">
+          </label>
+          <label class="field"><span>Наименование проекта *</span>
+            <input class="input" name="title" value="${esc(p.title)}">
+          </label>
+          <label class="field"><span>Цель проекта *</span>
+            <textarea class="input" name="goal" rows="3">${esc(a.goal || '')}</textarea>
+          </label>
+          <label class="field"><span>Ожидаемый результат</span>
+            <textarea class="input" name="expectedResult" rows="4">${esc(a.expectedResult || '')}</textarea>
+          </label>
+          <label class="field"><span>Основная идея проекта</span>
+            <textarea class="input" name="mainIdea" rows="5">${esc(a.mainIdea || '')}</textarea>
+          </label>
+          <div class="row">
+            <label class="field"><span>Предварительный бюджет проекта, ₽</span>
+              <input class="input" name="budgetTotal" type="number" min="0" value="${a.budgetTotal || 0}">
+            </label>
+            <label class="field"><span>Предварительный срок начала</span>
+              <input class="input" type="date" name="startDate" value="${esc(a.startDate || '')}">
+            </label>
+            <label class="field"><span>Предварительный срок окончания</span>
+              <input class="input" type="date" name="endDate" value="${esc(a.endDate || '')}">
+            </label>
+          </div>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">Предполагаемые участники проекта</h4>
+          <label class="field"><span>Куратор проекта</span>
+            <input class="input" name="curator" value="${esc(a.curator || '')}" placeholder="звание, ФИО, должность">
+          </label>
+          <label class="field"><span>Руководитель проекта</span>
+            <input class="input" name="leaderInfo" value="${esc(a.leaderInfo || '')}" placeholder="звание, ФИО, должность">
+          </label>
+
+          <div class="muted small" style="margin:8px 0 4px">Участники проекта</div>
+          <table class="table table-compact">
+            <thead><tr>
+              <th style="width:40px">№</th><th>Должность</th><th style="width:140px">Звание</th>
+              <th style="width:220px">ФИО</th><th style="width:40px"></th>
+            </tr></thead>
+            <tbody id="part-rows">${participants.map((x, i) => participantRow(x, i)).join('')}</tbody>
+          </table>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="part-add">+ Добавить участника</button>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">3. Риски и возможности проекта</h4>
+          <label class="field"><span>Риски проекта</span>
+            <textarea class="input" name="risks" rows="3">${esc(a.risks || '')}</textarea>
+          </label>
+          <label class="field"><span>Перспективы развития и/или масштабирования проекта</span>
+            <textarea class="input" name="prospects" rows="3">${esc(a.prospects || '')}</textarea>
+          </label>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">4. Дополнительная информация</h4>
+          <label class="field"><span>Коллаборации, партнёры и прочее</span>
+            <textarea class="input" name="additionalInfo" rows="3">${esc(a.additionalInfo || '')}</textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+            ${canSubmit ? `<button type="button" class="btn btn-success" data-action="stage" data-stage="application" data-act="submit">📤 Подать на рассмотрение</button>` : ''}
+          </div>
+        </form>` : `
+        <h4 style="margin:0 0 8px">1. Инициатор проекта</h4>
+        <div class="readonly-grid">
+          <div class="lbl">Должность</div><div class="val">${esc(a.initiatorPosition) || '—'}</div>
+          <div class="lbl">Воинское звание, ФИО</div><div class="val">${esc(a.initiatorRankFio) || '—'}</div>
+        </div>
+
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">2. Краткое описание проекта</h4>
+        <div class="readonly-grid">
+          <div class="lbl">В рамках стратегического проекта</div><div class="val">${esc(a.strategicProject) || '—'}</div>
+          <div class="lbl">Наименование проекта</div><div class="val">${esc(p.title)}</div>
+          <div class="lbl">Цель проекта</div><div class="val">${esc(a.goal) || '—'}</div>
+          <div class="lbl">Ожидаемый результат</div><div class="val">${esc(a.expectedResult) || '—'}</div>
+          <div class="lbl">Основная идея проекта</div><div class="val">${esc(a.mainIdea) || '—'}</div>
+          <div class="lbl">Предварительный бюджет</div><div class="val">${fmtMoney(a.budgetTotal)}</div>
+          <div class="lbl">Предварительные сроки</div><div class="val">${fmtDateOnly(a.startDate)} – ${fmtDateOnly(a.endDate)}</div>
+        </div>
+
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">Предполагаемые участники проекта</h4>
+        <div class="readonly-grid">
+          <div class="lbl">Куратор проекта</div><div class="val">${esc(a.curator) || '—'}</div>
+          <div class="lbl">Руководитель проекта</div><div class="val">${esc(a.leaderInfo) || '—'}</div>
+        </div>
+        <table class="table table-compact" style="margin-top:8px">
+          <thead><tr><th style="width:40px">№</th><th>Должность</th><th style="width:140px">Звание</th><th style="width:220px">ФИО</th></tr></thead>
+          <tbody>${participants.length === 0 ? `<tr><td colspan="4" class="muted">Участники не указаны</td></tr>` :
+            participants.map((x, i) => `<tr>
+              <td>${i + 1}</td><td>${esc(x.position) || '—'}</td>
+              <td>${esc(x.rank) || '—'}</td><td>${esc(x.fio) || '—'}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">3. Риски и возможности проекта</h4>
+        <div class="readonly-grid">
+          <div class="lbl">Риски проекта</div><div class="val">${esc(a.risks) || '—'}</div>
+          <div class="lbl">Перспективы развития</div><div class="val">${esc(a.prospects) || '—'}</div>
+        </div>
+
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">4. Дополнительная информация</h4>
+        <div class="readonly-grid">
+          <div class="lbl">Дополнительно</div><div class="val">${esc(a.additionalInfo) || '—'}</div>
+        </div>`}
+      ${reviewable ? `
+        <div class="divider"></div>
+        <h4 style="margin:0 0 12px">Решение администратора</h4>
+        <div class="actions">
+          <button class="btn btn-success" data-action="stage" data-stage="application" data-act="approve">✅ Утвердить</button>
+          <button class="btn btn-warning" data-action="return-modal" data-stage="application">↩ На доработку</button>
+          <button class="btn btn-danger" data-action="reject-modal" data-stage="application">✖ Отклонить</button>
+        </div>` : ''}
+    </div>
+    ${comments.length ? `<div class="card"><h3>Комментарии</h3>${comments.map(renderComment).join('')}</div>` : ''}`;
+}
+
+// ============ ПАСПОРТ (4 раздела) ============
+function tiRow(x, i) {
+  return `<tr>
+    <td>${i + 1}</td>
+    <td><input name="ti_name_${i}" value="${esc(x.name || '')}"></td>
+    <td><input name="ti_unit_${i}" value="${esc(x.unit || '')}"></td>
+    <td><input name="ti_target_${i}" type="number" step="any" value="${x.target ?? ''}"></td>
+    <td><input name="ti_y1_${i}" type="number" step="any" value="${x.year1 ?? ''}"></td>
+    <td><input name="ti_y2_${i}" type="number" step="any" value="${x.year2 ?? ''}"></td>
+    <td><button type="button" class="btn-icon" data-action="ti-rm">×</button></td>
+  </tr>`;
+}
+function wgRow(x, i) {
+  return `<tr>
+    <td>${i + 1}</td>
+    <td><input name="wg_position_${i}" value="${esc(x.position || '')}"></td>
+    <td><input name="wg_rank_${i}" value="${esc(x.rank || '')}"></td>
+    <td><input name="wg_fio_${i}" value="${esc(x.fio || '')}"></td>
+    <td><input name="wg_role_${i}" value="${esc(x.role || '')}"></td>
+    <td><input name="wg_note_${i}" value="${esc(x.note || '')}"></td>
+    <td><button type="button" class="btn-icon" data-action="wg-rm">×</button></td>
+  </tr>`;
+}
+function renderPassport(p) {
+  if (!stageAvailable(p, 'passport'))
+    return `<div class="card"><div class="empty"><div class="empty-icon">🔒</div>Этап станет доступен после утверждения заявки</div></div>`;
+  const st = p.passportStatus;
+  const editable = canEdit(p, 'passport');
+  const reviewable = canReview(p, 'passport');
+  const pp = p.passport || {};
+  const ti = pp.targetIndicators || [];
+  const wg = pp.workingGroup || [];
+  const comments = p.comments.filter(c => c.stage === 'passport');
+
+  if (st === 'not_started') {
+    return `<div class="card"><h3>Паспорт проекта</h3>
+      <div class="card-sub">Заполните паспорт и смету, затем подайте на утверждение.</div>
+      ${state.user.role === 'leader' ? `<button class="btn btn-primary" data-action="stage" data-stage="passport" data-act="start">Начать заполнение</button>` :
+        `<div class="alert alert-info">Ожидается заполнение руководителем.</div>`}
+    </div>`;
+  }
+
+  return `
+    <div class="card">
+      <h3>Паспорт проекта</h3>
+      ${editable ? `
+        <form id="passport-form">
+          <h4 style="margin:0 0 8px">1. Основные положения</h4>
+          <label class="field"><span>Наименование проекта</span><input class="input" name="title" value="${esc(p.title)}"></label>
+          <div class="row">
+            <label class="field"><span>Краткое наименование</span><input class="input" name="shortName" value="${esc(pp.shortName || '')}" placeholder="Например: Регион-25"></label>
+            <label class="field"><span>Бюджет, ₽</span><input class="input" name="budgetTotal" type="number" min="0" value="${pp.budgetTotal || 0}"></label>
+          </div>
+          <div class="row">
+            <label class="field"><span>Срок начала</span><input class="input" type="date" name="startDate" value="${esc(pp.startDate || '')}"></label>
+            <label class="field"><span>Срок окончания</span><input class="input" type="date" name="endDate" value="${esc(pp.endDate || '')}"></label>
+          </div>
+          <label class="field"><span>Куратор проекта</span><input class="input" name="curator" value="${esc(pp.curator || '')}" placeholder="должность, звание, ФИО"></label>
+          <label class="field"><span>Руководитель проекта</span><input class="input" name="leaderInfo" value="${esc(pp.leaderInfo || '')}" placeholder="должность, звание, ФИО"></label>
+          <div class="row">
+            <label class="field"><span>Должность руководителя (для подписи)</span><input class="input" name="leaderPosition" value="${esc(pp.leaderPosition || '')}"></label>
+            <label class="field"><span>Звание руководителя</span><input class="input" name="leaderRank" value="${esc(pp.leaderRank || '')}"></label>
+            <label class="field"><span>Фамилия руководителя</span><input class="input" name="leaderFio" value="${esc(pp.leaderFio || '')}"></label>
+          </div>
+          <label class="field"><span>Научный консультант проекта</span><input class="input" name="scientificConsultant" value="${esc(pp.scientificConsultant || '')}"></label>
+          <label class="field"><span>Администратор проекта</span><input class="input" name="adminInfo" value="${esc(pp.adminInfo || '')}"></label>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">2. Описание проекта</h4>
+          <label class="field"><span>Краткое описание проекта</span><textarea class="input" name="description" rows="3">${esc(pp.description || '')}</textarea></label>
+          <label class="field"><span>Цель проекта</span><textarea class="input" name="objective" rows="2">${esc(pp.objective || '')}</textarea></label>
+          <label class="field"><span>Ожидаемые результаты</span><textarea class="input" name="expectedResults" rows="3">${esc(pp.expectedResults || '')}</textarea></label>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">3. Целевые показатели проекта</h4>
+          <table class="table table-compact">
+            <thead><tr>
+              <th style="width:40px">№</th><th>Наименование показателя</th><th style="width:70px">Ед. изм.</th>
+              <th style="width:90px">Целевое</th><th style="width:90px">2025 г.</th><th style="width:90px">2026 г.</th><th style="width:40px"></th>
+            </tr></thead>
+            <tbody id="ti-rows">${ti.map((x, i) => tiRow(x, i)).join('')}</tbody>
+          </table>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="ti-add">+ Добавить показатель</button>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">4. Рабочая группа проекта</h4>
+          <table class="table table-compact">
+            <thead><tr>
+              <th style="width:40px">№</th><th>Должность</th><th style="width:100px">Звание</th>
+              <th style="width:160px">ФИО</th><th style="width:120px">Роль в проекте</th><th style="width:120px">Примечание</th><th style="width:40px"></th>
+            </tr></thead>
+            <tbody id="wg-rows">${wg.map((x, i) => wgRow(x, i)).join('')}</tbody>
+          </table>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="wg-add">+ Добавить участника</button>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+            <button type="button" class="btn btn-success" data-action="stage" data-stage="passport" data-act="submit">📤 Подать на утверждение</button>
+          </div>
+        </form>` : `
+        <h4 style="margin:0 0 8px">1. Основные положения</h4>
+        <div class="readonly-grid">
+          <div class="lbl">Наименование проекта</div><div class="val">${esc(p.title)}</div>
+          <div class="lbl">Краткое наименование</div><div class="val">${esc(pp.shortName) || '—'}</div>
+          <div class="lbl">Сроки</div><div class="val">${fmtDateOnly(pp.startDate)} – ${fmtDateOnly(pp.endDate)}</div>
+          <div class="lbl">Куратор проекта</div><div class="val">${esc(pp.curator) || '—'}</div>
+          <div class="lbl">Руководитель проекта</div><div class="val">${esc(pp.leaderInfo) || '—'}</div>
+          <div class="lbl">Научный консультант</div><div class="val">${esc(pp.scientificConsultant) || '—'}</div>
+          <div class="lbl">Администратор проекта</div><div class="val">${esc(pp.adminInfo) || '—'}</div>
+        </div>
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">2. Описание проекта</h4>
+        <div class="readonly-grid">
+          <div class="lbl">Краткое описание</div><div class="val">${esc(pp.description) || '—'}</div>
+          <div class="lbl">Цель проекта</div><div class="val">${esc(pp.objective) || '—'}</div>
+          <div class="lbl">Затраты на реализацию</div><div class="val">${fmtMoney(pp.budgetTotal || 0)}</div>
+          <div class="lbl">Ожидаемые результаты</div><div class="val">${esc(pp.expectedResults) || '—'}</div>
+        </div>
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">3. Целевые показатели проекта</h4>
+        <table class="table table-compact">
+          <thead><tr><th style="width:40px">№</th><th>Наименование</th><th style="width:70px">Ед.</th><th style="width:90px">Целевое</th><th style="width:80px">2025</th><th style="width:80px">2026</th></tr></thead>
+          <tbody>${ti.length === 0 ? `<tr><td colspan="6" class="muted">Не заполнено</td></tr>` :
+            ti.map((x, i) => `<tr>
+              <td>${i + 1}</td><td>${esc(x.name)}</td><td>${esc(x.unit)}</td>
+              <td class="num">${x.target ?? '—'}</td><td class="num">${x.year1 ?? '—'}</td><td class="num">${x.year2 ?? '—'}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">4. Рабочая группа проекта</h4>
+        <table class="table table-compact">
+          <thead><tr><th style="width:40px">№</th><th>Должность</th><th style="width:100px">Звание</th><th style="width:160px">ФИО</th><th style="width:120px">Роль</th><th style="width:120px">Примечание</th></tr></thead>
+          <tbody>${wg.length === 0 ? `<tr><td colspan="6" class="muted">Не заполнено</td></tr>` :
+            wg.map((x, i) => `<tr>
+              <td>${i + 1}</td><td>${esc(x.position)}</td><td>${esc(x.rank) || '—'}</td>
+              <td>${esc(x.fio)}</td><td>${esc(x.role)}</td><td>${esc(x.note) || '—'}</td>
+            </tr>`).join('')}</tbody>
+        </table>`}
+    </div>
+    ${reviewable ? `
+      <div class="card">
+        <h4 style="margin:0 0 12px">Решение администратора</h4>
+        <div class="actions">
+          <button class="btn btn-success" data-action="stage" data-stage="passport" data-act="approve">✅ Утвердить</button>
+          <button class="btn btn-warning" data-action="return-modal" data-stage="passport">↩ На доработку</button>
+        </div>
+      </div>` : ''}
+    ${comments.length ? `<div class="card"><h3>Комментарии</h3>${comments.map(renderComment).join('')}</div>` : ''}`;
+}
+
+// ============ СМЕТА ============
+function estimateRow(x, i) {
+  return `<tr>
+    <td><input name="est_code_${i}" value="${esc(x.code || '')}" placeholder="3.1"></td>
+    <td><input name="est_name_${i}" value="${esc(x.name || '')}"></td>
+    <td><input name="est_qty_${i}" type="number" min="0" step="any" value="${x.quantity || ''}"></td>
+    <td><input name="est_unit_${i}" value="${esc(x.unit || '')}"></td>
+    <td><input name="est_price_${i}" type="number" min="0" step="any" value="${x.price || ''}"></td>
+    <td><input name="est_amount_${i}" type="number" min="0" step="any" value="${x.amount || 0}"></td>
+    <td><button type="button" class="btn-icon" data-action="est-rm">×</button></td>
+  </tr>`;
+}
+function renderEstimate(p) {
+  if (!stageAvailable(p, 'estimate'))
+    return `<div class="card"><div class="empty"><div class="empty-icon">🔒</div>Смета станет доступна после утверждения заявки</div></div>`;
+  const est = p.passport?.estimate || [];
+  const editable = canEdit(p, 'passport');
+  const reviewable = canReview(p, 'passport');
+  const total = est.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+
+  return `
+    <div class="card">
+      <h3>Смета расходов по проекту</h3>
+      <div class="card-sub">Иерархическая нумерация: раздел (3), подраздел (3.1, 3.2). Для разделов без сумм оставьте «Цена» пустой.</div>
+      ${editable ? `
+        <form id="estimate-form">
+          <table class="table table-compact">
+            <thead><tr>
+              <th style="width:70px">№ п/п</th><th>Наименование статьи расхода (с расшифровкой)</th>
+              <th style="width:80px">Кол-во</th><th style="width:70px">Ед. изм.</th>
+              <th style="width:110px">Цена, руб.</th><th style="width:130px">Сумма, руб.</th><th style="width:40px"></th>
+            </tr></thead>
+            <tbody id="estimate-rows">${est.map((x, i) => estimateRow(x, i)).join('')}</tbody>
+          </table>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="est-add">+ Добавить строку</button>
+          <div class="muted small" id="estimate-total" style="margin-top:8px;text-align:right;font-weight:600">${est.length ? 'ИТОГО: ' + fmtMoney(total) : ''}</div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Сохранить смету</button>
+            <button type="button" class="btn btn-success" data-action="stage" data-stage="passport" data-act="submit">📤 Подать паспорт и смету</button>
+          </div>
+        </form>` : `
+        <table class="table table-compact">
+          <thead><tr>
+            <th style="width:70px">№ п/п</th><th>Наименование</th>
+            <th style="width:80px">Кол-во</th><th style="width:70px">Ед.</th>
+            <th style="width:110px">Цена</th><th style="width:130px">Сумма</th>
+          </tr></thead>
+          <tbody>${est.length === 0 ? `<tr><td colspan="6" class="muted">Смета не заполнена</td></tr>` :
+            est.map(x => `<tr>
+              <td>${esc(x.code || '')}</td><td>${esc(x.name || '')}</td>
+              <td class="num">${x.quantity || ''}</td><td>${esc(x.unit || '')}</td>
+              <td class="num">${x.price ? fmtMoney(x.price) : ''}</td>
+              <td class="num">${fmtMoney(x.amount || 0)}</td>
+            </tr>`).join('')}</tbody>
+          ${est.length ? `<tfoot><tr>
+            <td colspan="5" style="text-align:right;font-weight:600;padding:8px 10px">ИТОГО:</td>
+            <td class="num" style="font-weight:600">${fmtMoney(total)}</td>
+          </tr></tfoot>` : ''}
+        </table>`}
+    </div>
+    ${reviewable ? `
+      <div class="card">
+        <h4 style="margin:0 0 12px">Решение администратора</h4>
+        <div class="actions">
+          <button class="btn btn-success" data-action="stage" data-stage="passport" data-act="approve">✅ Утвердить паспорт и смету</button>
+          <button class="btn btn-warning" data-action="return-modal" data-stage="passport">↩ На доработку</button>
+        </div>
+      </div>` : ''}`;
+}
+
+// ============ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ ============
+function itrRow(x, i) {
+  return `<tr>
+    <td>${i + 1}</td>
+    <td><input name="itr_name_${i}" value="${esc(x.name || '')}"></td>
+    <td><input name="itr_plan_${i}" type="date" value="${esc(x.planDate || '')}"></td>
+    <td><input name="itr_fact_${i}" type="date" value="${esc(x.factDate || '')}"></td>
+    <td><input name="itr_reason_${i}" value="${esc(x.reason || '')}"></td>
+    <td><button type="button" class="btn-icon" data-action="itr-rm">×</button></td>
+  </tr>`;
+}
+function iirRow(x, i) {
+  return `<tr>
+    <td>${i + 1}</td>
+    <td><input name="iir_name_${i}" value="${esc(x.name || '')}"></td>
+    <td><input name="iir_unit_${i}" value="${esc(x.unit || '')}"></td>
+    <td><input name="iir_target_${i}" type="number" step="any" value="${x.target ?? ''}"></td>
+    <td><input name="iir_fact_${i}" type="number" step="any" value="${x.fact ?? ''}"></td>
+    <td><input name="iir_dev_${i}" value="${esc(x.deviation || '')}"></td>
+    <td><input name="iir_reason_${i}" value="${esc(x.reason || '')}"></td>
+    <td><button type="button" class="btn-icon" data-action="iir-rm">×</button></td>
+  </tr>`;
+}
+function renderIntermediate(p) {
+  if (!stageAvailable(p, 'intermediate'))
+    return `<div class="card"><div class="empty"><div class="empty-icon">🔒</div>Этап станет доступен после утверждения паспорта и сметы</div></div>`;
+  const st = p.intermediateStatus;
+  const editable = canEdit(p, 'intermediate');
+  const reviewable = canReview(p, 'intermediate');
+  const r = p.intermediateReport || { period:'', completedWork:'', deviations:'', nextSteps:'', tasksReport:[], indicatorsReport:[] };
+  const comments = p.comments.filter(c => c.stage === 'intermediate');
+
+  if (st === 'not_started') {
+    return `<div class="card"><h3>Промежуточный отчёт</h3>
+      <div class="card-sub">Заполните отчёт о ходе реализации за период.</div>
+      ${state.user.role === 'leader' ? `<button class="btn btn-primary" data-action="stage" data-stage="intermediate" data-act="start">Начать заполнение</button>` :
+        `<div class="alert alert-info">Ожидается заполнение руководителем.</div>`}
+    </div>`;
+  }
+
+  return `
+    <div class="card">
+      <h3>Промежуточный отчёт</h3>
+      ${editable ? `
+        <form id="intermediate-form">
+          <label class="field"><span>Отчётный период</span><input class="input" name="period" value="${esc(r.period)}" placeholder="01.02.2025 — 01.08.2025"></label>
+          <label class="field"><span>Выполненные работы</span><textarea class="input" name="completedWork" rows="3">${esc(r.completedWork)}</textarea></label>
+          <label class="field"><span>Отклонения от плана</span><textarea class="input" name="deviations" rows="2">${esc(r.deviations)}</textarea></label>
+          <label class="field"><span>Планы на следующий период</span><textarea class="input" name="nextSteps" rows="2">${esc(r.nextSteps)}</textarea></label>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">Выполнение календарного плана</h4>
+          <table class="table table-compact">
+            <thead><tr>
+              <th style="width:40px">№</th><th>Наименование задачи</th>
+              <th style="width:110px">План. дата</th><th style="width:110px">Факт. дата</th>
+              <th style="width:150px">Причина отклонения</th><th style="width:40px"></th>
+            </tr></thead>
+            <tbody id="itr-rows">${(r.tasksReport || []).map((x, i) => itrRow(x, i)).join('')}</tbody>
+          </table>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="itr-add">+ Добавить задачу</button>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">Достижение целевых показателей</h4>
+          <table class="table table-compact">
+            <thead><tr>
+              <th style="width:40px">№</th><th>Наименование</th><th style="width:70px">Ед.</th>
+              <th style="width:80px">Целевое</th><th style="width:80px">Факт</th>
+              <th style="width:90px">Отклонение</th><th style="width:120px">Причина</th><th style="width:40px"></th>
+            </tr></thead>
+            <tbody id="iir-rows">${(r.indicatorsReport || []).map((x, i) => iirRow(x, i)).join('')}</tbody>
+          </table>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="iir-add">+ Добавить показатель</button>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+            <button type="button" class="btn btn-success" data-action="stage" data-stage="intermediate" data-act="submit">📤 Подать на утверждение</button>
+          </div>
+        </form>` : `
+        <div class="readonly-grid">
+          <div class="lbl">Отчётный период</div><div class="val">${esc(r.period) || '—'}</div>
+          <div class="lbl">Выполненные работы</div><div class="val">${esc(r.completedWork) || '—'}</div>
+          <div class="lbl">Отклонения</div><div class="val">${esc(r.deviations) || '—'}</div>
+          <div class="lbl">Планы</div><div class="val">${esc(r.nextSteps) || '—'}</div>
+        </div>
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">Выполнение календарного плана</h4>
+        <table class="table table-compact">
+          <thead><tr><th style="width:40px">№</th><th>Наименование задачи</th><th style="width:110px">План. дата</th><th style="width:110px">Факт. дата</th><th>Причина</th></tr></thead>
+          <tbody>${(r.tasksReport || []).length === 0 ? `<tr><td colspan="5" class="muted">Не заполнено</td></tr>` :
+            r.tasksReport.map((x, i) => `<tr>
+              <td>${i + 1}</td><td>${esc(x.name)}</td>
+              <td>${fmtDateOnly(x.planDate)}</td><td>${fmtDateOnly(x.factDate)}</td>
+              <td>${esc(x.reason) || '–'}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">Достижение целевых показателей</h4>
+        <table class="table table-compact">
+          <thead><tr><th style="width:40px">№</th><th>Наименование</th><th style="width:70px">Ед.</th><th style="width:80px">Целевое</th><th style="width:80px">Факт</th><th style="width:90px">Отклонение</th><th>Причина</th></tr></thead>
+          <tbody>${(r.indicatorsReport || []).length === 0 ? `<tr><td colspan="7" class="muted">Не заполнено</td></tr>` :
+            r.indicatorsReport.map((x, i) => `<tr>
+              <td>${i + 1}</td><td>${esc(x.name)}</td><td>${esc(x.unit)}</td>
+              <td class="num">${x.target ?? '—'}</td><td class="num">${x.fact ?? '—'}</td>
+              <td>${esc(x.deviation) || '–'}</td><td>${esc(x.reason) || '–'}</td>
+            </tr>`).join('')}</tbody>
+        </table>`}
+    </div>
+    ${reviewable ? `
+      <div class="card">
+        <h4 style="margin:0 0 12px">Решение администратора</h4>
+        <div class="actions">
+          <button class="btn btn-success" data-action="stage" data-stage="intermediate" data-act="approve">✅ Утвердить</button>
+          <button class="btn btn-warning" data-action="return-modal" data-stage="intermediate">↩ На доработку</button>
+        </div>
+      </div>` : ''}
+    ${comments.length ? `<div class="card"><h3>Комментарии</h3>${comments.map(renderComment).join('')}</div>` : ''}`;
+}
+
+// ============ ИТОГОВЫЙ ОТЧЁТ (3 таблицы) ============
+function trRow(x, i) {
+  return `<tr>
+    <td>${i + 1}</td>
+    <td><input name="tr_name_${i}" value="${esc(x.name || '')}"></td>
+    <td><input name="tr_plan_${i}" type="date" value="${esc(x.planDate || '')}"></td>
+    <td><input name="tr_fact_${i}" type="date" value="${esc(x.factDate || '')}"></td>
+    <td><input name="tr_reason_${i}" value="${esc(x.reason || '')}"></td>
+    <td><input name="tr_result_${i}" value="${esc(x.result || '')}"></td>
+    <td><button type="button" class="btn-icon" data-action="tr-rm">×</button></td>
+  </tr>`;
+}
+function irRow(x, i) {
+  return `<tr>
+    <td>${i + 1}</td>
+    <td><input name="ir_name_${i}" value="${esc(x.name || '')}"></td>
+    <td><input name="ir_unit_${i}" value="${esc(x.unit || '')}"></td>
+    <td><input name="ir_target_${i}" type="number" step="any" value="${x.target ?? ''}"></td>
+    <td><input name="ir_fact_${i}" type="number" step="any" value="${x.fact ?? ''}"></td>
+    <td><input name="ir_dev_${i}" value="${esc(x.deviation || '')}"></td>
+    <td><input name="ir_reason_${i}" value="${esc(x.reason || '')}"></td>
+    <td><button type="button" class="btn-icon" data-action="ir-rm">×</button></td>
+  </tr>`;
+}
+function brRow(x, i) {
+  return `<tr>
+    <td>${i + 1}</td>
+    <td><input name="br_name_${i}" value="${esc(x.name || '')}"></td>
+    <td><input name="br_tp_${i}" type="number" step="any" value="${x.totalPlan ?? ''}"></td>
+    <td><input name="br_tf_${i}" type="number" step="any" value="${x.totalFact ?? ''}"></td>
+    <td><input name="br_dev_${i}" value="${esc(x.deviation || '')}"></td>
+    <td><input name="br_bp_${i}" type="number" step="any" value="${x.budgetPlan ?? ''}"></td>
+    <td><input name="br_bf_${i}" type="number" step="any" value="${x.budgetFact ?? ''}"></td>
+    <td><input name="br_ep_${i}" type="number" step="any" value="${x.extraPlan ?? ''}"></td>
+    <td><input name="br_ef_${i}" type="number" step="any" value="${x.extraFact ?? ''}"></td>
+    <td><button type="button" class="btn-icon" data-action="br-rm">×</button></td>
+  </tr>`;
+}
+function renderFinal(p) {
+  if (!stageAvailable(p, 'final'))
+    return `<div class="card"><div class="empty"><div class="empty-icon">🔒</div>Этап станет доступен после утверждения промежуточного отчёта</div></div>`;
+  const st = p.finalStatus;
+  const editable = canEdit(p, 'final');
+  const reviewable = canReview(p, 'final');
+  const r = p.finalReport || { summary:'', results:'', budgetSpent:0, conclusions:'', tasksReport:[], indicatorsReport:[], budgetReport:[] };
+  const comments = p.comments.filter(c => c.stage === 'final');
+
+  if (st === 'not_started') {
+    return `<div class="card"><h3>Итоговый отчёт</h3>
+      <div class="card-sub">Заполните итоговый отчёт по результатам проекта.</div>
+      ${state.user.role === 'leader' ? `<button class="btn btn-primary" data-action="stage" data-stage="final" data-act="start">Начать заполнение</button>` :
+        `<div class="alert alert-info">Ожидается заполнение руководителем.</div>`}
+    </div>`;
+  }
+
+  return `
+    <div class="card">
+      <h3>Итоговый отчёт</h3>
+      ${editable ? `
+        <form id="final-form">
+          <h4 style="margin:0 0 8px">1. Отчёт по выполнению задач и достижению результатов проекта</h4>
+          <table class="table table-compact">
+            <thead><tr>
+              <th style="width:40px">№</th><th>Наименование задачи, результата</th>
+              <th style="width:110px">План. дата окончания</th><th style="width:110px">Факт. дата</th>
+              <th style="width:130px">Причины отклонения</th><th>Фактический результат</th><th style="width:40px"></th>
+            </tr></thead>
+            <tbody id="tr-rows">${(r.tasksReport || []).map((x, i) => trRow(x, i)).join('')}</tbody>
+          </table>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="tr-add">+ Добавить задачу</button>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">2. Отчёт о достижении целевых показателей проекта</h4>
+          <table class="table table-compact">
+            <thead><tr>
+              <th style="width:40px">№</th><th>Наименование показателя</th><th style="width:70px">Ед.</th>
+              <th style="width:80px">Целевое</th><th style="width:80px">Факт</th>
+              <th style="width:90px">Отклонение</th><th style="width:140px">Причина</th><th style="width:40px"></th>
+            </tr></thead>
+            <tbody id="ir-rows">${(r.indicatorsReport || []).map((x, i) => irRow(x, i)).join('')}</tbody>
+          </table>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="ir-add">+ Добавить показатель</button>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">3. Отчёт по выполнению бюджета проекта</h4>
+          <table class="table table-compact">
+            <thead><tr>
+              <th style="width:40px">№</th><th>Наименование</th>
+              <th style="width:90px">Общ. план</th><th style="width:90px">Общ. факт</th><th style="width:80px">Откл.</th>
+              <th style="width:90px">Бюдж. план</th><th style="width:90px">Бюдж. факт</th>
+              <th style="width:90px">Внеб. план</th><th style="width:90px">Внеб. факт</th><th style="width:40px"></th>
+            </tr></thead>
+            <tbody id="br-rows">${(r.budgetReport || []).map((x, i) => brRow(x, i)).join('')}</tbody>
+          </table>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="br-add">+ Добавить статью</button>
+
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px">Дополнительно</h4>
+          <label class="field"><span>Краткое резюме</span><textarea class="input" name="summary" rows="2">${esc(r.summary)}</textarea></label>
+          <label class="field"><span>Достигнутые результаты</span><textarea class="input" name="results" rows="3">${esc(r.results)}</textarea></label>
+          <div class="row">
+            <label class="field"><span>Фактически израсходовано, ₽</span><input class="input" name="budgetSpent" type="number" min="0" value="${r.budgetSpent}"></label>
+          </div>
+          <label class="field"><span>Выводы и рекомендации</span><textarea class="input" name="conclusions" rows="2">${esc(r.conclusions)}</textarea></label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+            <button type="button" class="btn btn-success" data-action="stage" data-stage="final" data-act="submit">📤 Подать на утверждение</button>
+          </div>
+        </form>` : `
+        <h4 style="margin:0 0 8px">1. Отчёт по выполнению задач и достижению результатов проекта</h4>
+        <table class="table table-compact">
+          <thead><tr><th style="width:40px">№</th><th>Наименование задачи, результата</th><th style="width:110px">План. дата</th><th style="width:110px">Факт. дата</th><th style="width:130px">Причина</th><th>Фактический результат</th></tr></thead>
+          <tbody>${(r.tasksReport || []).length === 0 ? `<tr><td colspan="6" class="muted">Не заполнено</td></tr>` :
+            r.tasksReport.map((x, i) => `<tr>
+              <td>${i + 1}</td><td>${esc(x.name)}</td>
+              <td>${fmtDateOnly(x.planDate)}</td><td>${fmtDateOnly(x.factDate)}</td>
+              <td>${esc(x.reason) || '–'}</td><td>${esc(x.result) || '–'}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">2. Отчёт о достижении целевых показателей проекта</h4>
+        <table class="table table-compact">
+          <thead><tr><th style="width:40px">№</th><th>Наименование</th><th style="width:70px">Ед.</th><th style="width:80px">Целевое</th><th style="width:80px">Факт</th><th style="width:90px">Отклонение</th><th>Причина</th></tr></thead>
+          <tbody>${(r.indicatorsReport || []).length === 0 ? `<tr><td colspan="7" class="muted">Не заполнено</td></tr>` :
+            r.indicatorsReport.map((x, i) => `<tr>
+              <td>${i + 1}</td><td>${esc(x.name)}</td><td>${esc(x.unit)}</td>
+              <td class="num">${x.target ?? '—'}</td><td class="num">${x.fact ?? '—'}</td>
+              <td>${esc(x.deviation) || '–'}</td><td>${esc(x.reason) || '–'}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+        <div class="divider"></div>
+        <h4 style="margin:0 0 8px">3. Отчёт по выполнению бюджета проекта</h4>
+        <table class="table table-compact">
+          <thead><tr><th style="width:40px">№</th><th>Наименование</th><th style="width:90px">Общ. план</th><th style="width:90px">Общ. факт</th><th style="width:80px">Откл.</th><th style="width:90px">Бюдж. план</th><th style="width:90px">Бюдж. факт</th><th style="width:90px">Внеб. план</th><th style="width:90px">Внеб. факт</th></tr></thead>
+          <tbody>${(r.budgetReport || []).length === 0 ? `<tr><td colspan="9" class="muted">Не заполнено</td></tr>` :
+            r.budgetReport.map((x, i) => `<tr>
+              <td>${i + 1}</td><td>${esc(x.name)}</td>
+              <td class="num">${fmtMoney(x.totalPlan)}</td><td class="num">${fmtMoney(x.totalFact)}</td>
+              <td>${esc(x.deviation) || '–'}</td>
+              <td class="num">${fmtMoney(x.budgetPlan)}</td><td class="num">${fmtMoney(x.budgetFact)}</td>
+              <td class="num">${fmtMoney(x.extraPlan)}</td><td class="num">${fmtMoney(x.extraFact)}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+        <div class="divider"></div>
+        <div class="readonly-grid">
+          <div class="lbl">Краткое резюме</div><div class="val">${esc(r.summary) || '—'}</div>
+          <div class="lbl">Достигнутые результаты</div><div class="val">${esc(r.results) || '—'}</div>
+          <div class="lbl">Фактически израсходовано</div><div class="val">${fmtMoney(r.budgetSpent)}</div>
+          <div class="lbl">Выводы</div><div class="val">${esc(r.conclusions) || '—'}</div>
+        </div>`}
+    </div>
+    ${reviewable ? `
+      <div class="card">
+        <h4 style="margin:0 0 12px">Решение администратора</h4>
+        <div class="actions">
+          <button class="btn btn-success" data-action="stage" data-stage="final" data-act="approve">✅ Утвердить и закрыть проект</button>
+          <button class="btn btn-warning" data-action="return-modal" data-stage="final">↩ На доработку</button>
+        </div>
+      </div>` : ''}
+    ${comments.length ? `<div class="card"><h3>Комментарии</h3>${comments.map(renderComment).join('')}</div>` : ''}`;
+}
+
+// ============ ВЕХИ ============
+function renderMilestones(p) {
+  const ms = p.milestones || [];
+  if (ms.length === 0) {
+    return `<div class="card"><div class="empty"><div class="empty-icon">📅</div>Вехи не заданы.</div></div>`;
+  }
+  const dates = ms.map(m => parseDateOnly(m.date).getTime()).filter(t => !isNaN(t));
+  let min = Math.min(...dates), max = Math.max(...dates);
+  if (p.passport?.startDate) { const s = parseDateOnly(p.passport.startDate).getTime(); if (!isNaN(s)) min = Math.min(min, s); }
+  if (p.passport?.endDate) { const e = parseDateOnly(p.passport.endDate).getTime(); if (!isNaN(e)) max = Math.max(max, e); }
+  const pad = (max - min) * 0.08 || 7 * 86400000;
+  min -= pad; max += pad;
+  const span = max - min || 1;
+  const today = Date.now();
+  const todayPos = ((today - min) / span) * 100;
+  const showToday = today >= min && today <= max;
+  const canToggle = state.user.role === 'admin' || p.leaderId === state.user.id;
+
+  return `<div class="card">
+    <h3>Календарь вех</h3>
+    <div class="card-sub">Жёлтые — в работе, зелёные — выполнены, красные — просрочены.</div>
+    <div class="timeline-wrap">
+      <div class="timeline-axis">
+        ${showToday ? `<div class="timeline-today" style="left:${todayPos}%"><span>Сегодня</span></div>` : ''}
+        ${ms.map(m => {
+          const t = parseDateOnly(m.date).getTime();
+          if (isNaN(t)) return '';
+          const pos = ((t - min) / span) * 100;
+          const isOverdue = m.status === 'pending' && t < today;
+          const cls = m.status === 'done' ? 'done' : isOverdue ? 'overdue' : 'pending';
+          return `<div class="timeline-dot timeline-dot-${cls}" style="left:${pos}%" title="${esc(m.title)} — ${fmtDateOnly(m.date)}"></div>`;
+        }).join('')}
+      </div>
+    </div>
+    <table class="table" style="margin-top:24px">
+      <thead><tr><th>Веха</th><th>Дата</th><th>Статус</th><th style="width:180px"></th></tr></thead>
+      <tbody>${ms.map(m => {
+        const t = parseDateOnly(m.date).getTime();
+        const isOverdue = m.status === 'pending' && t < today;
+        const statusHtml = m.status === 'done' ? `<span class="badge badge-approved">Выполнена</span>`
+          : isOverdue ? `<span class="badge badge-rejected">Просрочена</span>`
+          : `<span class="badge badge-submitted">В работе</span>`;
+        return `<tr>
+          <td>${esc(m.title)}</td><td>${fmtDateOnly(m.date)}</td><td>${statusHtml}</td>
+          <td>${canToggle ? `<button class="btn btn-sm ${m.status === 'done' ? 'btn-ghost' : 'btn-success'}" data-action="milestone-toggle" data-id="${m.id}" data-status="${m.status}">${m.status === 'done' ? '↩ Возобновить' : '✓ Выполнена'}</button>` : ''}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+  </div>`;
+}
+
+// ============ ФАЙЛЫ, ИСТОРИЯ, КОММЕНТАРИИ ============
+function renderFiles(p) {
+  return `<div class="card">
+    <h3>Файлы проекта</h3>
+    <div class="card-sub">Договоры, соглашения, сканы и прочие документы.</div>
+    ${state.user.role === 'leader' ? `
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+        <input type="file" id="file-input" multiple style="flex:1;min-width:200px">
+        <select class="input" id="file-cat" style="width:auto">
+          <option value="Договор">Договор</option><option value="Соглашение">Соглашение</option>
+          <option value="Отчёт">Отчёт</option><option value="Прочее">Прочее</option>
+        </select>
+        <button class="btn btn-primary" id="upload-btn">📎 Загрузить</button>
+      </div>` : ''}
+    ${p.files.length === 0 ? `<div class="empty"><div class="empty-icon">📎</div>Файлов нет</div>` :
+      p.files.map(f => `<div class="file-item">
+        <div class="file-info">
+          <div class="file-icon">${fileIcon(f.name)}</div>
+          <div><div class="file-name"><a href="/api/files/${f.id}" target="_blank">${esc(f.name)}</a></div>
+            <div class="file-meta">${esc(f.category)} · ${fmtSize(f.size)} · ${fmtDT(f.uploadedAt)}</div></div>
+        </div>
+        ${state.user.role === 'leader' ? `<button class="btn-icon" data-action="del-file" data-file="${f.id}">🗑</button>` : ''}
+      </div>`).join('')}
+  </div>`;
+}
+function fileIcon(name) {
+  const e = (name.split('.').pop() || '').toLowerCase();
+  if (e === 'pdf') return '📕';
+  if (['doc','docx'].includes(e)) return '📘';
+  if (['xls','xlsx'].includes(e)) return '📗';
+  if (['png','jpg','jpeg','gif'].includes(e)) return '🖼';
+  return '📄';
+}
+function renderHistory(p) {
+  if (!p.history.length) return `<div class="card"><div class="empty"><div class="empty-icon">🕓</div>История пуста</div></div>`;
+  return `<div class="card"><h3>История изменений</h3>
+    ${p.history.slice().reverse().map(h => `<div class="history-item">
+      <div class="history-dot"></div>
+      <div><div><span class="history-actor">${esc(h.actor)}</span> — ${esc(h.action)}</div>
+        <div class="history-date">${fmtDT(h.date)}</div></div>
+    </div>`).join('')}</div>`;
+}
+function renderComment(c) {
+  return `<div class="comment">
+    <div class="avatar">${esc(initials(c.author))}</div>
+    <div class="comment-body">
+      <div class="comment-head"><span class="comment-author">${esc(c.author)}</span>
+        <span class="badge badge-${c.role === 'admin' ? 'editing' : 'approved'}" style="font-size:11px">${ROLE_LABELS[c.role] || c.role}</span>
+        <span class="comment-date">${fmtDT(c.date)}</span></div>
+      <div class="comment-text">${esc(c.text)}</div>
+    </div></div>`;
+}
+function renderModal() {
+  return `<div class="modal-overlay" data-action="modal-overlay"><div class="modal">
+    <h3>${esc(state.modal.title)}</h3>
+    <p class="muted small" style="margin-top:0">Комментарий будет виден руководителю проекта.</p>
+    <textarea class="input" id="modal-comment" rows="4" placeholder="Ваш комментарий..."></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-action="modal-cancel">Отмена</button>
+      <button type="button" class="btn ${state.modal.btnClass}" data-action="modal-confirm">${esc(state.modal.confirmText)}</button>
+    </div></div></div>`;
+}
+
+// ============ ЗАГРУЗКА ============
+async function loadProjects() {
+  const q = state.searchQuery ? `?q=${encodeURIComponent(state.searchQuery)}` : '';
+  state.projects = await api('GET', '/api/projects' + q);
+}
+async function loadNotifications() {
+  try { const d = await api('GET', '/api/notifications'); state.notifications = d.items; state.unread = d.unread; } catch {}
+}
+async function loadStats() { try { state.stats = await api('GET', '/api/stats'); } catch {} }
+async function loadUpcoming() { try { state.upcomingMilestones = await api('GET', '/api/milestones/upcoming'); } catch { state.upcomingMilestones = []; } }
+async function refreshAll() { await Promise.all([loadProjects(), loadNotifications(), loadStats(), loadUpcoming()]); }
+async function openProject(id) {
+  state.current = await api('GET', `/api/projects/${id}`);
+  state.view = 'project'; state.tab = defaultTab(state.current);
+  await loadNotifications(); render();
+}
+
+function reindexPrefix(prefix, tbodyId, fieldNames) {
+  const tb = document.getElementById(tbodyId); if (!tb) return;
+  Array.from(tb.children).forEach((tr, i) => {
+    if (tr.children[0]) tr.children[0].textContent = i + 1;
+    tr.querySelectorAll('input').forEach((inp, j) => { inp.name = `${prefix}_${fieldNames[j]}_${i}`; });
+  });
+}
+function recalcEstimateTotal() {
+  const total = document.getElementById('estimate-total'); if (!total) return;
+  let sum = 0;
+  document.querySelectorAll('#estimate-rows input[name^="est_amount_"]').forEach(i => sum += Number(i.value) || 0);
+  total.textContent = 'ИТОГО: ' + fmtMoney(sum);
+}
+
+// ============ КЛИКИ ============
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  if (el.dataset.action === 'open' && e.target.closest('button, a')) return;
+  const act = el.dataset.action;
+  try {
+    if (act === 'filter') { state.filter = el.dataset.filter; state.view = 'dashboard'; state.current = null; render(); return; }
+    if (act === 'dashboard') { state.view = 'dashboard'; state.current = null; render(); return; }
+    if (act === 'new') { state.view = 'new'; render(); return; }
+    if (act === 'open') { await openProject(Number(el.dataset.id)); return; }
+    if (act === 'tab') { state.tab = el.dataset.tab; render(); return; }
+
+    if (act === 'stage') {
+      const stage = el.dataset.stage, a = el.dataset.act;
+      state.current = await api('POST', `/api/projects/${state.current.id}/stage/${stage}/${a}`, {});
+      if (a === 'approve') {
+        if (stage === 'application') state.tab = 'passport';
+        else if (stage === 'passport') state.tab = 'intermediate';
+        else if (stage === 'intermediate') state.tab = 'final';
+        else state.tab = 'history';
+      }
+      await refreshAll(); render(); toast('Готово'); return;
+    }
+
+    if (act === 'return-modal' || act === 'reject-modal') {
+      const isReject = act === 'reject-modal', stage = el.dataset.stage;
+      state.modal = {
+        title: isReject ? 'Отклонить заявку' : `Отправить на доработку: ${STAGE_LABELS[stage]}`,
+        confirmText: isReject ? 'Отклонить' : 'Отправить',
+        btnClass: isReject ? 'btn-danger' : 'btn-warning',
+        onConfirm: async (comment) => {
+          const action = isReject ? 'reject' : 'return';
+          state.current = await api('POST', `/api/projects/${state.current.id}/stage/${stage}/${action}`, { comment });
+          await refreshAll(); state.modal = null; render();
+          toast(isReject ? 'Заявка отклонена' : 'Отправлено на доработку');
+        }
+      };
+      render(); return;
+    }
+    if (act === 'modal-overlay') { if (e.target !== el) return; state.modal = null; render(); return; }
+    if (act === 'modal-cancel') { state.modal = null; render(); return; }
+    if (act === 'modal-confirm') {
+      const comment = document.getElementById('modal-comment')?.value.trim();
+      if (!comment) { toast('Введите комментарий', true); return; }
+      if (state.modal?.onConfirm) await state.modal.onConfirm(comment); return;
+    }
+
+    if (act === 'notif-overlay') { if (e.target !== el) return; state.notificationsOpen = false; render(); return; }
+    if (act === 'notif-read-all') { await api('POST', '/api/notifications/read-all'); await loadNotifications(); render(); return; }
+    if (act === 'notif-open') {
+      const nid = Number(el.dataset.id), pid = Number(el.dataset.project);
+      await api('POST', `/api/notifications/${nid}/read`);
+      state.notificationsOpen = false; await loadNotifications();
+      if (pid) await openProject(pid); else render(); return;
+    }
+
+    if (act === 'milestone-toggle') {
+      const mid = Number(el.dataset.id), ns = el.dataset.status === 'done' ? 'pending' : 'done';
+      state.current = await api('POST', `/api/projects/${state.current.id}/milestones/${mid}/status`, { status: ns });
+      await refreshAll(); render(); toast(ns === 'done' ? 'Веха выполнена' : 'Веха возобновлена'); return;
+    }
+
+    // Участники (заявка)
+    if (act === 'part-add') {
+      const tb = document.getElementById('part-rows');
+      tb?.insertAdjacentHTML('beforeend', participantRow({}, tb.children.length));
+      reindexPrefix('part', 'part-rows', ['position','rank','fio']);
+      return;
+    }
+    if (act === 'part-rm') {
+      el.closest('tr')?.remove();
+      reindexPrefix('part', 'part-rows', ['position','rank','fio']);
+      return;
+    }
+
+    // Паспорт
+    if (act === 'ti-add') { const tb = document.getElementById('ti-rows'); tb?.insertAdjacentHTML('beforeend', tiRow({}, tb.children.length)); reindexPrefix('ti', 'ti-rows', ['name','unit','target','y1','y2']); return; }
+    if (act === 'ti-rm') { el.closest('tr')?.remove(); reindexPrefix('ti', 'ti-rows', ['name','unit','target','y1','y2']); return; }
+    if (act === 'wg-add') { const tb = document.getElementById('wg-rows'); tb?.insertAdjacentHTML('beforeend', wgRow({}, tb.children.length)); reindexPrefix('wg', 'wg-rows', ['position','rank','fio','role','note']); return; }
+    if (act === 'wg-rm') { el.closest('tr')?.remove(); reindexPrefix('wg', 'wg-rows', ['position','rank','fio','role','note']); return; }
+
+    // Смета
+    if (act === 'est-add') { const tb = document.getElementById('estimate-rows'); tb?.insertAdjacentHTML('beforeend', estimateRow({}, tb.children.length)); reindexPrefix('est', 'estimate-rows', ['code','name','qty','unit','price','amount']); recalcEstimateTotal(); return; }
+    if (act === 'est-rm') { el.closest('tr')?.remove(); reindexPrefix('est', 'estimate-rows', ['code','name','qty','unit','price','amount']); recalcEstimateTotal(); return; }
+
+    // Промежуточный отчёт
+    if (act === 'itr-add') { const tb = document.getElementById('itr-rows'); tb?.insertAdjacentHTML('beforeend', itrRow({}, tb.children.length)); reindexPrefix('itr', 'itr-rows', ['name','plan','fact','reason']); return; }
+    if (act === 'itr-rm') { el.closest('tr')?.remove(); reindexPrefix('itr', 'itr-rows', ['name','plan','fact','reason']); return; }
+    if (act === 'iir-add') { const tb = document.getElementById('iir-rows'); tb?.insertAdjacentHTML('beforeend', iirRow({}, tb.children.length)); reindexPrefix('iir', 'iir-rows', ['name','unit','target','fact','dev','reason']); return; }
+    if (act === 'iir-rm') { el.closest('tr')?.remove(); reindexPrefix('iir', 'iir-rows', ['name','unit','target','fact','dev','reason']); return; }
+
+    // Итоговый отчёт
+    if (act === 'tr-add') { const tb = document.getElementById('tr-rows'); tb?.insertAdjacentHTML('beforeend', trRow({}, tb.children.length)); reindexPrefix('tr', 'tr-rows', ['name','plan','fact','reason','result']); return; }
+    if (act === 'tr-rm') { el.closest('tr')?.remove(); reindexPrefix('tr', 'tr-rows', ['name','plan','fact','reason','result']); return; }
+    if (act === 'ir-add') { const tb = document.getElementById('ir-rows'); tb?.insertAdjacentHTML('beforeend', irRow({}, tb.children.length)); reindexPrefix('ir', 'ir-rows', ['name','unit','target','fact','dev','reason']); return; }
+    if (act === 'ir-rm') { el.closest('tr')?.remove(); reindexPrefix('ir', 'ir-rows', ['name','unit','target','fact','dev','reason']); return; }
+    if (act === 'br-add') { const tb = document.getElementById('br-rows'); tb?.insertAdjacentHTML('beforeend', brRow({}, tb.children.length)); reindexPrefix('br', 'br-rows', ['name','tp','tf','dev','bp','bf','ep','ef']); return; }
+    if (act === 'br-rm') { el.closest('tr')?.remove(); reindexPrefix('br', 'br-rows', ['name','tp','tf','dev','bp','bf','ep','ef']); return; }
+
+    if (act === 'del-file') {
+      state.current = await api('DELETE', `/api/projects/${state.current.id}/files/${el.dataset.file}`);
+      await refreshAll(); render(); toast('Файл удалён'); return;
+    }
+  } catch (err) { toast(err.message || 'Ошибка', true); }
+});
+
+// ============ ФОРМЫ ============
+document.addEventListener('submit', async (e) => {
+  const f = e.target;
+  if (f.id === 'login-form') {
+    e.preventDefault();
+    try { state.user = await api('POST', '/api/auth/login', Object.fromEntries(new FormData(f))); await refreshAll(); state.view = 'dashboard'; render(); }
+    catch (err) { toast(err.message, true); } return;
+  }
+  if (f.id === 'new-form') {
+    e.preventDefault();
+    try { state.current = await api('POST', '/api/projects', Object.fromEntries(new FormData(f))); await refreshAll(); state.view = 'project'; state.tab = 'application'; render(); toast('Проект создан'); }
+    catch (err) { toast(err.message, true); } return;
+  }
+  if (f.id === 'app-form') {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const participants = [];
+    let i = 0;
+    while (d[`part_fio_${i}`] !== undefined) {
+      const fio = (d[`part_fio_${i}`] || '').trim();
+      const position = (d[`part_position_${i}`] || '').trim();
+      const rank = (d[`part_rank_${i}`] || '').trim();
+      if (fio || position) participants.push({ position, rank, fio });
+      i++;
+    }
+    try {
+      state.current = await api('PUT', `/api/projects/${state.current.id}/data/application`, { ...d, participants });
+      await refreshAll(); render(); toast('Сохранено');
+    } catch (err) { toast(err.message, true); } return;
+  }
+  if (f.id === 'passport-form') {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const targetIndicators = []; let i = 0;
+    while (d[`ti_name_${i}`] !== undefined) {
+      const name = (d[`ti_name_${i}`] || '').trim();
+      if (name) targetIndicators.push({
+        name, unit: d[`ti_unit_${i}`] || '',
+        target: Number(d[`ti_target_${i}`]) || 0,
+        year1: Number(d[`ti_y1_${i}`]) || 0,
+        year2: Number(d[`ti_y2_${i}`]) || 0,
+      });
+      i++;
+    }
+    const workingGroup = []; i = 0;
+    while (d[`wg_position_${i}`] !== undefined) {
+      const fio = (d[`wg_fio_${i}`] || '').trim();
+      if (fio) workingGroup.push({
+        position: d[`wg_position_${i}`] || '', rank: d[`wg_rank_${i}`] || '',
+        fio, role: d[`wg_role_${i}`] || '', note: d[`wg_note_${i}`] || '',
+      });
+      i++;
+    }
+    try {
+      state.current = await api('PUT', `/api/projects/${state.current.id}/data/passport`, {
+        ...d, targetIndicators, workingGroup,
+        estimate: state.current.passport?.estimate || [],
+      });
+      await refreshAll(); render(); toast('Сохранено');
+    } catch (err) { toast(err.message, true); } return;
+  }
+  if (f.id === 'estimate-form') {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const estimate = []; let i = 0;
+    while (d[`est_name_${i}`] !== undefined) {
+      const name = (d[`est_name_${i}`] || '').trim();
+      if (name) estimate.push({
+        code: d[`est_code_${i}`] || '', name,
+        quantity: Number(d[`est_qty_${i}`]) || 0, unit: d[`est_unit_${i}`] || '',
+        price: Number(d[`est_price_${i}`]) || 0,
+        amount: Number(d[`est_amount_${i}`]) || 0,
+      });
+      i++;
+    }
+    try {
+      const pp = state.current.passport || {};
+      state.current = await api('PUT', `/api/projects/${state.current.id}/data/passport`, { ...pp, estimate });
+      await refreshAll(); render(); toast('Смета сохранена');
+    } catch (err) { toast(err.message, true); } return;
+  }
+  if (f.id === 'intermediate-form') {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const tasksReport = []; let i = 0;
+    while (d[`itr_name_${i}`] !== undefined) {
+      const name = (d[`itr_name_${i}`] || '').trim();
+      if (name) tasksReport.push({
+        name, planDate: d[`itr_plan_${i}`] || '', factDate: d[`itr_fact_${i}`] || '',
+        reason: d[`itr_reason_${i}`] || '',
+      });
+      i++;
+    }
+    const indicatorsReport = []; i = 0;
+    while (d[`iir_name_${i}`] !== undefined) {
+      const name = (d[`iir_name_${i}`] || '').trim();
+      if (name) indicatorsReport.push({
+        name, unit: d[`iir_unit_${i}`] || '',
+        target: Number(d[`iir_target_${i}`]) || 0, fact: Number(d[`iir_fact_${i}`]) || 0,
+        deviation: d[`iir_dev_${i}`] || '', reason: d[`iir_reason_${i}`] || '',
+      });
+      i++;
+    }
+    try {
+      state.current = await api('PUT', `/api/projects/${state.current.id}/data/intermediate`, { ...d, tasksReport, indicatorsReport });
+      await refreshAll(); render(); toast('Сохранено');
+    } catch (err) { toast(err.message, true); } return;
+  }
+  if (f.id === 'final-form') {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const tasksReport = []; let i = 0;
+    while (d[`tr_name_${i}`] !== undefined) {
+      const name = (d[`tr_name_${i}`] || '').trim();
+      if (name) tasksReport.push({
+        name, planDate: d[`tr_plan_${i}`] || '', factDate: d[`tr_fact_${i}`] || '',
+        reason: d[`tr_reason_${i}`] || '', result: d[`tr_result_${i}`] || '',
+      });
+      i++;
+    }
+    const indicatorsReport = []; i = 0;
+    while (d[`ir_name_${i}`] !== undefined) {
+      const name = (d[`ir_name_${i}`] || '').trim();
+      if (name) indicatorsReport.push({
+        name, unit: d[`ir_unit_${i}`] || '',
+        target: Number(d[`ir_target_${i}`]) || 0, fact: Number(d[`ir_fact_${i}`]) || 0,
+        deviation: d[`ir_dev_${i}`] || '', reason: d[`ir_reason_${i}`] || '',
+      });
+      i++;
+    }
+    const budgetReport = []; i = 0;
+    while (d[`br_name_${i}`] !== undefined) {
+      const name = (d[`br_name_${i}`] || '').trim();
+      if (name) budgetReport.push({
+        name,
+        totalPlan: Number(d[`br_tp_${i}`]) || 0, totalFact: Number(d[`br_tf_${i}`]) || 0,
+        deviation: d[`br_dev_${i}`] || '',
+        budgetPlan: Number(d[`br_bp_${i}`]) || 0, budgetFact: Number(d[`br_bf_${i}`]) || 0,
+        extraPlan: Number(d[`br_ep_${i}`]) || 0, extraFact: Number(d[`br_ef_${i}`]) || 0,
+      });
+      i++;
+    }
+    try {
+      state.current = await api('PUT', `/api/projects/${state.current.id}/data/final`, { ...d, tasksReport, indicatorsReport, budgetReport });
+      await refreshAll(); render(); toast('Сохранено');
+    } catch (err) { toast(err.message, true); } return;
+  }
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target.closest('#estimate-rows')) recalcEstimateTotal();
+});
+
+let searchTimer;
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'search-input') {
+    state.searchQuery = e.target.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(async () => {
+      try {
+        await loadProjects(); render();
+        const inp = document.getElementById('search-input');
+        if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      } catch (err) { toast(err.message, true); }
+    }, 300);
+  }
+});
+
+document.addEventListener('click', async (e) => {
+  if (e.target.id !== 'upload-btn') return;
+  const input = document.getElementById('file-input');
+  const cat = document.getElementById('file-cat')?.value || 'Прочее';
+  if (!input || !input.files.length) { toast('Выберите файл', true); return; }
+  try {
+    for (const file of input.files) {
+      const fd = new FormData(); fd.append('file', file); fd.append('category', cat);
+      state.current = await api('POST', `/api/projects/${state.current.id}/files`, fd);
+    }
+    await refreshAll(); render(); toast('Файлы загружены');
+  } catch (err) { toast(err.message, true); }
+});
+
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'bell-btn') { state.notificationsOpen = !state.notificationsOpen; render(); }
+});
+
+document.addEventListener('click', async (e) => {
+  if (e.target.id !== 'logout-btn') return;
+  try {
+    await api('POST', '/api/auth/logout');
+    state = { user: null, projects: [], current: null, view: 'login', filter: 'all', tab: 'application', modal: null,
+      notifications: [], unread: 0, notificationsOpen: false, searchQuery: '', stats: null, upcomingMilestones: [] };
+    render();
+  } catch (err) { toast(err.message, true); }
+});
+
+// ============ INIT ============
+(async function init() {
+  try {
+    state.user = await api('GET', '/api/auth/me');
+    await refreshAll();
+    state.view = 'dashboard'; render();
+  } catch (e) { state.view = 'login'; render(); }
+})();
+</script>
+</body>
+</html>
